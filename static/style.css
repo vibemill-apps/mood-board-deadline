@@ -1,0 +1,35 @@
+/* Moodboard Hub — warm, earthy aesthetic */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f7f3e9;
+  color: #2d2a24;
+  padding: 2rem;
+  min-height: 100vh;
+}
+a { color: #d4a373; text-decoration: none; }
+a:hover { color: #c48d5e; }
+.btn {
+  display: inline-block;
+  background: #d4a373;
+  color: white;
+  padding: 0.6rem 1.4rem;
+  border-radius: 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn:hover { background: #c48d5e; }
+.btn-secondary { background: #8f8678; }
+.btn-secondary:hover { background: #7a7265; }
+.btn-danger { background: #c75b5b; }
+.btn-danger:hover { background: #a84848; }
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border: 1px solid #e8e0d4;
+}

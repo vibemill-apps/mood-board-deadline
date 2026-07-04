@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ board.name }} — Moodboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f7f3e9;
+      color: #2d2a24;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .board-title h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1a1a1a;
+    }
+    .board-title p {
+      color: #6b6357;
+      margin-top: 0.3rem;
+    }
+    .btn {
+      display: inline-block;
+      background: #d4a373;
+      color: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #c48d5e;
+    }
+    .btn-sm {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+    }
+    .btn-danger {
+      background: #c75b5b;
+    }
+    .btn-danger:hover {
+      background: #a84848;
+    }
+    .btn-secondary {
+      background: #8f8678;
+    }
+    .btn-secondary:hover {
+      background: #7a7265;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: #8f8678;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .back-link:hover {
+      color: #d4a373;
+    }
+    .add-pin-form {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border: 1px solid #e8e0d4;
+    }
+    .add-pin-form h3 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      color: #2d2a24;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-grid .full-width {
+      grid-column: 1 / -1;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #6b6357;
+    }
+    .form-group input, .form-group textarea {
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #e0d8cc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fcfaf7;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #d4a373;
+    }
+    .pin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .pin-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid #e8e0d4;
+      position: relative;
+      transition: transform 0.1s;
+    }
+    .pin-card:hover {
+      transform: translateY(-2px);
+    }
+    .pin-card.completed {
+      opacity: 0.6;
+      background: #f5f2ec;
+    }
+    .pin-card.completed h3 {
+      text-decoration: line-through;
+    }
+    .pin-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: #1a1a1a;
+    }
+    .pin-url {
+      color: #6b6357;
+      font-size: 0.85rem;
+      word-break: break-all;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .pin-url:hover {
+      color: #d4a373;
+    }
+    .pin-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: #8f8678;
+    }
+    .tag {
+      background: #ede6da;
+      padding: 0.1rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #5a5246;
+    }
+    .deadline {
+      background: #f0ebe1;
+      padding: 0.1rem 0.6rem;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .deadline.urgent {
+      background: #f8d7da;
+      color: #b02a37;
+    }
+    .pin-actions {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      justify-content: flex-end;
+    }
+    .note {
+      font-size: 0.85rem;
+      color: #5a5246;
+      background: #f9f6f1;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+      border-left: 3px solid #d4a373;
+    }
+    .empty-pins {
+      text-align: center;
+      padding: 3rem;
+      color: #8f8678;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">← Back to boards</a>
+    <div class="board-header">
+      <div class="board-title">
+        <h1>{{ board.name }}</h1>
+        <p>{{ board.description or 'No description' }}</p>
+        <small style="color: #8f8678;">Created: {{ board.created_at[:10] if board.created_at else '' }}</small>
+      </div>
+      <form action="/board/{{ board.id }}/delete" method="POST" onsubmit="return confirm('Delete this entire board?')">
+        <button class="btn btn-danger">Delete Board</button>
+      </form>
+    </div>
+
+    <div class="add-pin-form">
+      <h3>📌 Add a Pin</h3>
+      <form action="/board/{{ board.id }}/pin" method="POST">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="title">Title *</label>
+            <input type="text" name="title" id="title" required placeholder="e.g., Color palette reference">
+          </div>
+          <div class="form-group">
+            <label for="url">Image/Reference URL *</label>
+            <input type="url" name="url" id="url" required placeholder="https://example.com/image.jpg">
+          </div>
+          <div class="form-group">
+            <label for="deadline">Deadline</label>
+            <input type="date" name="deadline" id="deadline">
+          </div>
+          <div class="form-group">
+            <label for="tag">Tag</label>
+            <input type="text" name="tag" id="tag" placeholder="e.g., visuals, ux, color">
+          </div>
+          <div class="form-group full-width">
+            <label for="note">Note</label>
+            <textarea name="note" id="note" rows="2" placeholder="Any thoughts or details..."></textarea>
+          </div>
+          <div class="full-width" style="text-align: right;">
+            <button type="submit" class="btn">Pin It</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="pin-grid">
+      {% if board.pins %}
+        {% for pin in board.pins | sort(attribute='deadline') %}
+        <div class="pin-card {% if pin.completed %}completed{% endif %}">
+          <h3>{{ pin.title }}</h3>
+          {% if pin.url %}
+          <a href="{{ pin.url }}" target="_blank" class="pin-url">{{ pin.url | truncate(40) }}</a>
+          {% endif %}
+          <div class="pin-meta">
+            {% if pin.deadline %}
+            <span class="deadline {% if pin.deadline < now()[:10] %}urgent{% endif %}">
+              🗓️ {{ pin.deadline }}
+            </span>
+            {% endif %}
+            {% if pin.tag %}
+            <span class="tag">🏷️ {{ pin.tag }}</span>
+            {% endif %}
+          </div>
+          {% if pin.note %}
+          <div class="note">{{ pin.note }}</div>
+          {% endif %}
+          <div class="pin-actions">
+            <form action="/board/{{ board.id }}/pin/{{ pin.id }}/toggle" method="POST" style="display:inline;">
+              <button class="btn btn-sm btn-secondary">{{ 'Undo' if pin.completed else 'Done ✅' }}</button>
+            </form>
+            <form action="/board/{{ board.id }}/pin/{{ pin.id }}/delete" method="POST" style="display:inline;" onsubmit="return confirm('Remove this pin?')">
+              <button class="btn btn-sm btn-danger">🗑️</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+      <div class="empty-pins">
+        <p>No pins yet. Add your first inspiration above!</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moodboard Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f7f3e9;
+      color: #2d2a24;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+      color: #1a1a1a;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: #6b6357;
+      margin-bottom: 2rem;
+      border-left: 3px solid #d4a373;
+      padding-left: 1rem;
+    }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .board-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid #e8e0d4;
+    }
+    .board-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+    }
+    .board-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+      color: #1a1a1a;
+    }
+    .board-card p {
+      color: #6b6357;
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+      line-height: 1.5;
+    }
+    .board-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #8f8678;
+      margin-top: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #ede6da;
+    }
+    .pin-count {
+      background: #f0ebe1;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .btn {
+      display: inline-block;
+      background: #d4a373;
+      color: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #c48d5e;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #d4a373;
+      color: #d4a373;
+    }
+    .btn-outline:hover {
+      background: #d4a373;
+      color: white;
+    }
+    .btn-sm {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+    }
+    .btn-danger {
+      background: #c75b5b;
+    }
+    .btn-danger:hover {
+      background: #a84848;
+    }
+    .header-actions {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #8f8678;
+    }
+    .empty-state h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #2d2a24;
+    }
+  </style>
+</head>
+<body>
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div>
+        <h1>🎨 Moodboard Hub</h1>
+        <div class="subtitle">Collaborative canvases for creative chaos</div>
+      </div>
+      <div class="header-actions">
+        <a href="/board/new" class="btn">+ New Board</a>
+      </div>
+    </div>
+
+    {% if boards %}
+    <div class="board-grid">
+      {% for board in boards %}
+      <div class="board-card">
+        <a href="/board/{{ board.id }}" style="text-decoration: none; color: inherit;">
+          <h2>{{ board.name }}</h2>
+          <p>{{ board.description or 'No description' }}</p>
+        </a>
+        <div class="board-meta">
+          <span class="pin-count">{{ board.pins|length }} pin{{ 's' if board.pins|length != 1 else '' }}</span>
+          <form action="/board/{{ board.id }}/delete" method="POST" style="display:inline;" onsubmit="return confirm('Delete this board and all its pins?')">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <h3>✨ No boards yet</h3>
+      <p>Create your first mood board to start pinning inspiration.</p>
+      <br>
+      <a href="/board/new" class="btn">Create Board</a>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
